@@ -1,0 +1,28 @@
+{
+  "project_name": "PersianSubtitleLab",
+  "status": "planning",
+  "source_language": "en",
+  "target_language": "fa",
+  "application": "local_web_app",
+  "asr": {
+    "engine": "whisper.cpp",
+    "preferred_backend": "vulkan_experimental",
+    "fallback_backend": "cpu"
+  },
+  "translation": {
+    "mode": "local_or_manual_chatgpt",
+    "profiles": ["general", "documentary", "technical_educational"]
+  },
+  "subtitle": {
+    "formats": ["srt", "ass"],
+    "timestamps_owned_by_application": true,
+    "stable_cue_ids_required": true
+  },
+  "privacy": {
+    "local_first": true,
+    "upload_media_by_default": false
+  },
+  "acquisition": {
+    "download_or_install_authorized": false
+  }
+}
