@@ -1,0 +1,2 @@
+# Core application currently uses Python standard library only.
+# Optional adapters and UI dependencies will be added after the runtime decision.
