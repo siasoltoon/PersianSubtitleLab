@@ -1,0 +1,46 @@
+# Model weights and downloaded assets
+*.gguf
+*.bin
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.model
+*.zip
+*.7z
+*.tar
+*.tar.gz
+/models/
+/downloads/
+/weights/
+/cache/
+
+# Media and generated outputs
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.wav
+*.mp3
+*.flac
+/output/
+/intermediate/
+
+# Python and local environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local configuration, logs and editor files
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
