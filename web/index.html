@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>PersianSubtitleLab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><h1>PersianSubtitleLab</h1><p>کارگاه محلی ساخت زیرنویس فارسی</p></div>
+    <span id="status" class="status">آماده</span>
+  </header>
+  <main>
+    <section class="panel">
+      <h2>۱. ورود فایل‌ها</h2>
+      <div class="file-grid">
+        <label>فایل ویدیو (اختیاری)<input id="videoFile" type="file" accept="video/*"></label>
+        <label>فایل زیرنویس SRT<input id="srtFile" type="file" accept=".srt,.txt"></label>
+        <label>فایل ترجمه JSON<input id="jsonFile" type="file" accept=".json"></label>
+      </div>
+      <video id="preview" controls hidden></video>
+      <div class="actions">
+        <button id="exportSrt" disabled>خروجی SRT</button>
+        <button id="exportJson" disabled>آماده‌سازی ترجمه ChatGPT</button>
+        <button id="clear" class="secondary">پاک‌کردن پروژه</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>۲. تنظیمات ترجمه</h2>
+      <div class="settings">
+        <label>پروفایل
+          <select id="profile">
+            <option value="general">عمومی و مکالمه</option>
+            <option value="documentary">مستند</option>
+            <option value="technical_educational">آموزشی و تخصصی</option>
+          </select>
+        </label>
+        <label>تعداد زیرنویس در هر بسته
+          <input id="batchSize" type="number" min="1" max="100" value="40">
+        </label>
+      </div>
+      <p class="hint">در خروجی ChatGPT فقط شناسه و متن ارسال می‌شود. زمان‌بندی در این برنامه حفظ خواهد شد.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><h2>۳. ویرایش زیرنویس‌ها</h2><span id="cueCount">۰ زیرنویس</span></div>
+      <div id="empty" class="empty">برای شروع یک فایل SRT انتخاب کن.</div>
+      <div id="cueList" class="cue-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>۴. راهنمای کار</h2>
+      <ol>
+        <li>فعلاً یک SRT آماده وارد کن؛ موتور تشخیص گفتار پس از انتخاب و آماده‌سازی مدل‌ها متصل می‌شود.</li>
+        <li>برای ترجمه دستی، بسته JSON را بساز و در ChatGPT ترجمه کن.</li>
+        <li>JSON ترجمه‌شده را وارد کن؛ برنامه شناسه‌ها را کنترل می‌کند و زمان اصلی را تغییر نمی‌دهد.</li>
+        <li>زیرنویس‌ها را بازبینی و SRT خروجی بگیر.</li>
+      </ol>
+    </section>
+  </main>
+  <footer>Local-first · بدون ارسال خودکار فایل‌ها به اینترنت</footer>
+  <script src="app.js"></script>
+</body>
+</html>
