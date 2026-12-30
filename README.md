@@ -2,45 +2,67 @@
 
 **A free, local-first English-to-Persian subtitle workflow for Windows.**
 
-> Project status: Planning and repository bootstrap. No models or software have been downloaded or installed for this project.
+> Status: planning + first usable subtitle editor prototype. No model weights or application binaries have been downloaded.
 
-## Purpose
-PersianSubtitleLab aims to turn English speech in local video/audio files into accurate, editable Persian subtitles. It will support general conversation, documentaries, and technical/educational material.
+## What is already in the repository
+- Project architecture, hardware constraints, benchmark methodology, model/license register.
+- Python core for SRT parsing/serialization, stable cue IDs, JSON translation batches, validation, and timestamp-preserving merge.
+- CLI for exporting ChatGPT batches and importing translated batches.
+- Dependency-free browser prototype: SRT import/edit/export, local video preview, translation batch export/import.
+- Optional FFmpeg and whisper.cpp subprocess adapters (they require separately installed binaries and model files).
+- Unit tests and a GitHub Actions test workflow.
+
+## Run the current prototype
+Requires Python 3.10+; the first browser prototype uses only Python's standard library.
+
+```powershell
+py run_local.py
+```
+
+Open http://127.0.0.1:8765 on the same computer. The server listens on loopback only.
+
+## CLI examples
+```powershell
+# Export an SRT into ChatGPT translation JSON
+py -m subtitlelab.cli export-batch input.srt batch.json --profile technical_educational
+
+# Merge translated JSON back into the original SRT timeline
+py -m subtitlelab.cli import-batch input.srt translated.json output-fa.srt
+
+# Run tests
+py -m unittest discover -s tests -v
+```
 
 ## Planned pipeline
-`Local media → FFmpeg → whisper.cpp → translation → review/edit → SRT/ASS`
+`Local media → FFmpeg → whisper.cpp → local/manual translation → review → SRT/ASS`
 
-Translation will support local model candidates and a manual ChatGPT-web workflow. The application—not a language model—will own subtitle cue IDs and timestamps.
+The application—not a language model—owns cue IDs and timestamps. Translation import is keyed by cue ID and cannot alter the original timeline.
 
 ## Target hardware
-The primary test machine is Windows 11 with an Intel Core i3-12100F, 16 GB RAM, and AMD Radeon RX 580 8 GB. CPU inference is the fallback; Vulkan acceleration is an experimental path to validate. CUDA is not available on this AMD GPU.
+Primary test machine: Windows 11, Intel Core i3-12100F, 16 GB RAM, AMD Radeon RX 580 8 GB. whisper.cpp Vulkan is an experimental backend to validate on the exact driver/build; CPU remains the fallback. CUDA is not available on this AMD GPU.
 
-## Current decisions
-- ASR engine: whisper.cpp
-- Preferred acceleration candidate: Vulkan (experimental), with CPU fallback
-- Translation: benchmark selected local models; also support manual ChatGPT translation
-- Interface: local web application
-- Subtitle formats: SRT and ASS
-- Benchmark scope: full comparison using conversation, documentary, and technical samples
-- Priority: balance translation/transcription quality, speed, resource use, and stability
+## Current model candidates
+- ASR: Small.en, Medium.en, Large-v3 Turbo, Large-v3 Turbo Q5_0.
+- Translation: NLLB distilled 600M, Qwen3 4B/8B, MADLAD-400 3B MT, Argos Translate if an English→Persian package is confirmed.
+- ChatGPT web: manual translation workflow, not an API integration.
+
+See `docs/MODEL_ACQUISITION_MANIFEST.md` for exact artifacts and license cautions. NLLB distilled 600M is marked CC-BY-NC-4.0; it must not be treated as an unrestricted commercial-use model.
 
 ## Repository map
-- `docs/PROJECT_PLAN.md` — goals, architecture, phases, and scope
-- `docs/HARDWARE.md` — target hardware and constraints
-- `docs/BENCHMARK_PLAN.md` — ASR and translation test methodology
-- `docs/MODEL_COMPARISON.md` — candidate model register and licensing checks
-- `docs/DOWNLOAD_GUIDE.md` — future acquisition and verification policy
-- `configs/` — machine-readable project and benchmark settings
+- `docs/` — project plan, architecture, benchmark, model comparison, acquisition, privacy, testing, and release checklist
+- `configs/` — project and benchmark settings
+- `subtitlelab/` — Python core, CLI, and optional external-tool adapters
+- `web/` — local browser editor prototype
+- `tests/` — unit tests and test-data requirements
 - `glossary/` — initial English–Persian technical glossary
 - `reports/templates/` — benchmark report templates
-- `tests/test_data/` — test media requirements
 
-## Safety and project rules
+## Non-negotiable rules
 - No model/software download or installation without explicit approval.
 - Keep model weights, media, caches, and generated outputs out of Git.
-- Verify exact model revisions, compatibility, and licenses before acquisition.
-- Preserve stable cue IDs and original timing when translating.
+- Verify exact revisions, checksums, compatibility, and licenses before acquisition.
+- Preserve original cue IDs and timestamps through translation.
 - Keep media local by default; do not upload user files automatically.
 
-## Next stage
-Review the planning documents and confirm the candidate list and test-data approach before any acquisition or implementation involving downloaded dependencies.
+## What remains before a full release
+The browser prototype is not yet the complete transcription application. Project save/resume, ASR job orchestration, live progress/resource monitoring, translation-model adapters, ASS styling, synchronized subtitle preview, and Windows end-to-end testing remain. See `docs/IMPLEMENTATION_STATUS.md` and `docs/RELEASE_CHECKLIST.md`.
