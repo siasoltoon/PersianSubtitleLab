@@ -1,0 +1,36 @@
+{
+  "audio_samples": [
+    {"id": "AUD-01", "category": "conversation", "target_duration_seconds": 180},
+    {"id": "AUD-02", "category": "documentary", "target_duration_seconds": 180},
+    {"id": "AUD-03", "category": "technical_education", "target_duration_seconds": 180},
+    {"id": "AUD-04", "category": "mixed", "target_duration_seconds": 600},
+    {"id": "AUD-05", "category": "long_form", "target_duration_seconds": 1800}
+  ],
+  "translation_test_set": {
+    "total_sentences": 100,
+    "categories": {
+      "conversation": 30,
+      "documentary": 25,
+      "technical_education": 30,
+      "ambiguous_difficult": 15
+    },
+    "scoring_weights": {
+      "semantic_accuracy": 30,
+      "persian_fluency": 25,
+      "terminology": 20,
+      "faithfulness": 15,
+      "speed": 10
+    }
+  },
+  "asr_metrics": [
+    "processing_time",
+    "real_time_factor",
+    "peak_ram",
+    "peak_vram",
+    "wer",
+    "cer",
+    "timestamp_quality",
+    "stability"
+  ],
+  "keep_separate_results_per_model": true
+}
